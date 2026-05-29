@@ -1,0 +1,20 @@
+from telegram import Update
+from telegram.ext import ApplicationBuilder, MessageHandler, filters, ContextTypes
+
+# Yahan apni prediction likho
+TOSS_PREDICTION = "TOSS WINNER => RAJASTHAN ROYALS"
+
+async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    user_text = update.message.text
+    # Agar user "SURE SHOT TOSS" likhta hai
+    if "SURE SHOT TOSS" in user_text.upper():
+        await update.message.reply_text(TOSS_PREDICTION)
+
+if name == 'main':
+    # Yahan apna API Token paste karein
+    TOKEN = "8743771991:AAFYtl_aUl6cqOL0_Q33pEncOn86RsnvXhw"
+    
+    app = ApplicationBuilder().token(TOKEN).build()
+    app.add_handler(MessageHandler(filters.TEXT & (~filters.COMMAND), handle_message))
+    print("Bot chalu ho gaya hai...")
+    app.run_polling()
